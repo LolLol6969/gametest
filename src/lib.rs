@@ -33,6 +33,9 @@ impl Game {
 
 #[bevy_main]
 pub fn main() {
+    // un panic deve chiudere il processo: winit non può ricreare l'event loop
+    let hook = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |i| { error!("PANIC: {i}"); hook(i); std::process::exit(1) }));
     App::new()
         .add_plugins(DefaultPlugins)
         .insert_resource(ClearColor(Color::BLACK))
@@ -41,6 +44,7 @@ pub fn main() {
         .add_systems(Startup, setup)
         .add_systems(Update, (load, (input, play, ui).chain()))
         .run();
+    std::process::exit(0);
 }
 
 fn setup(mut c: Commands, a: Res<AssetServer>, mut meshes: ResMut<Assets<Mesh>>, mut mats: ResMut<Assets<StandardMaterial>>) {

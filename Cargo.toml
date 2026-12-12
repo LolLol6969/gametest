@@ -27,4 +27,4 @@ target_sdk_version = 34
 
 [package.metadata.android.application.activity]
 orientation = "sensorLandscape"
-config_changes = "orientation|screenSize|keyboardHidden"
+config_changes = "orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
