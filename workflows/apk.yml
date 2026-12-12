@@ -1,0 +1,11 @@
+name: apk
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add aarch64-linux-android && cargo install cargo-apk
+      - run: cargo apk build --lib
+      - uses: actions/upload-artifact@v4
+        with: { name: linea-morta-arm64, path: target/debug/apk/*.apk }
